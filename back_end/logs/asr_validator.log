@@ -1,0 +1,748 @@
+2026-06-17 10:58:24 | INFO     | ASR | ============================================================
+2026-06-17 10:58:24 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 10:58:24 | INFO     | ASR |   Level   : INFO
+2026-06-17 10:58:24 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 10:58:24 | INFO     | ASR | ============================================================
+2026-06-17 10:58:25 | INFO     | ASR | ============================================================
+2026-06-17 10:58:25 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 10:58:25 | INFO     | ASR |   Level   : INFO
+2026-06-17 10:58:25 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 10:58:25 | INFO     | ASR | ============================================================
+2026-06-17 10:58:25 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-17 10:58:26 | WARNING  | ASR | PostgreSQL not reachable at startup (auth/history return 503 until DB is up): (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-17 11:00:52 | ERROR    | ASR | Login database error
+Traceback (most recent call last):
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\api\routes\auth.py", line 119, in token_login
+    user = db.query(User).filter(User.email == email, User.is_active.is_(True)).first()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+        params,
+        ^^^^^^^
+        execution_options={"_sa_orm_load_options": self.load_options},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-17 12:15:31 | INFO     | ASR | ============================================================
+2026-06-17 12:15:31 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 12:15:31 | INFO     | ASR |   Level   : INFO
+2026-06-17 12:15:31 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 12:15:31 | INFO     | ASR | ============================================================
+2026-06-17 12:15:32 | INFO     | ASR | ============================================================
+2026-06-17 12:15:32 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 12:15:32 | INFO     | ASR |   Level   : INFO
+2026-06-17 12:15:32 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 12:15:32 | INFO     | ASR | ============================================================
+2026-06-17 12:15:32 | ERROR    | ASR | DATABASE_URL must use PostgreSQL (postgresql+psycopg2://...)
+2026-06-17 12:15:32 | WARNING  | ASR | No database URL — auth/history return 503 until DATABASE_URL is set
+2026-06-17 12:18:19 | INFO     | ASR | ============================================================
+2026-06-17 12:18:19 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 12:18:19 | INFO     | ASR |   Level   : INFO
+2026-06-17 12:18:19 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 12:18:19 | INFO     | ASR | ============================================================
+2026-06-17 12:18:20 | INFO     | ASR | ============================================================
+2026-06-17 12:18:20 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 12:18:20 | INFO     | ASR |   Level   : INFO
+2026-06-17 12:18:20 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 12:18:20 | INFO     | ASR | ============================================================
+2026-06-17 12:18:20 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-17 12:18:20 | WARNING  | ASR | PostgreSQL not reachable at startup (auth/history return 503 until DB is up): (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  database "ETV" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-17 12:19:45 | ERROR    | ASR | Login database error
+Traceback (most recent call last):
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: FATAL:  database "ETV" does not exist
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\api\routes\auth.py", line 119, in token_login
+    user = db.query(User).filter(User.email == email, User.is_active.is_(True)).first()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+                                                  ~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+        params,
+        ^^^^^^^
+        execution_options={"_sa_orm_load_options": self.load_options},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        statement,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        _add_event=_add_event,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\venv\Lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  database "ETV" does not exist
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-06-17 12:29:31 | INFO     | ASR | ============================================================
+2026-06-17 12:29:31 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 12:29:31 | INFO     | ASR |   Level   : INFO
+2026-06-17 12:29:31 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 12:29:31 | INFO     | ASR | ============================================================
+2026-06-17 12:29:32 | INFO     | ASR | ============================================================
+2026-06-17 12:29:32 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 12:29:32 | INFO     | ASR |   Level   : INFO
+2026-06-17 12:29:32 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 12:29:32 | INFO     | ASR | ============================================================
+2026-06-17 12:29:32 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-17 12:29:32 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-17 15:34:17 | INFO     | ASR | ============================================================
+2026-06-17 15:34:17 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 15:34:17 | INFO     | ASR |   Level   : INFO
+2026-06-17 15:34:17 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 15:34:17 | INFO     | ASR | ============================================================
+2026-06-17 15:34:18 | INFO     | ASR | ============================================================
+2026-06-17 15:34:18 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 15:34:18 | INFO     | ASR |   Level   : INFO
+2026-06-17 15:34:18 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 15:34:18 | INFO     | ASR | ============================================================
+2026-06-17 15:34:18 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-17 15:34:18 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-17 16:06:45 | INFO     | ASR | ============================================================
+2026-06-17 16:06:45 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 16:06:45 | INFO     | ASR |   Level   : INFO
+2026-06-17 16:06:45 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 16:06:45 | INFO     | ASR | ============================================================
+2026-06-17 16:06:46 | INFO     | ASR | ============================================================
+2026-06-17 16:06:46 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-17 16:06:46 | INFO     | ASR |   Level   : INFO
+2026-06-17 16:06:46 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-17 16:06:46 | INFO     | ASR | ============================================================
+2026-06-17 16:06:46 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-17 16:06:46 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-18 12:11:55 | INFO     | ASR | ============================================================
+2026-06-18 12:11:55 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-18 12:11:55 | INFO     | ASR |   Level   : INFO
+2026-06-18 12:11:55 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-18 12:11:55 | INFO     | ASR | ============================================================
+2026-06-18 12:11:56 | INFO     | ASR | ============================================================
+2026-06-18 12:11:56 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-18 12:11:56 | INFO     | ASR |   Level   : INFO
+2026-06-18 12:11:56 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-18 12:11:56 | INFO     | ASR | ============================================================
+2026-06-18 12:11:56 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-18 12:11:57 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-18 12:22:51 | INFO     | ASR | ============================================================
+2026-06-18 12:22:51 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-18 12:22:51 | INFO     | ASR |   Level   : INFO
+2026-06-18 12:22:51 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-18 12:22:51 | INFO     | ASR | ============================================================
+2026-06-18 12:22:52 | INFO     | ASR | ============================================================
+2026-06-18 12:22:52 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-18 12:22:52 | INFO     | ASR |   Level   : INFO
+2026-06-18 12:22:52 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-18 12:22:52 | INFO     | ASR | ============================================================
+2026-06-18 12:22:52 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-18 12:22:52 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 10:05:36 | INFO     | ASR | ============================================================
+2026-06-19 10:05:36 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:05:36 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:05:36 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:05:36 | INFO     | ASR | ============================================================
+2026-06-19 10:05:37 | INFO     | ASR | ============================================================
+2026-06-19 10:05:37 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:05:37 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:05:37 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:05:37 | INFO     | ASR | ============================================================
+2026-06-19 10:05:37 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 10:05:37 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 10:20:52 | INFO     | ASR | ============================================================
+2026-06-19 10:20:52 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:20:52 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:20:52 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:20:52 | INFO     | ASR | ============================================================
+2026-06-19 10:20:52 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 10:20:52 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 10:23:30 | INFO     | ASR | ============================================================
+2026-06-19 10:23:30 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:23:30 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:23:30 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:23:30 | INFO     | ASR | ============================================================
+2026-06-19 10:23:31 | INFO     | ASR | ============================================================
+2026-06-19 10:23:31 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:23:31 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:23:31 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:23:31 | INFO     | ASR | ============================================================
+2026-06-19 10:23:31 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 10:23:31 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 10:46:02 | INFO     | ASR | ============================================================
+2026-06-19 10:46:02 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:46:02 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:46:02 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:46:02 | INFO     | ASR | ============================================================
+2026-06-19 10:46:03 | INFO     | ASR | ============================================================
+2026-06-19 10:46:03 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:46:03 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:46:03 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:46:03 | INFO     | ASR | ============================================================
+2026-06-19 10:46:03 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 10:46:03 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 10:47:28 | INFO     | ASR | ============================================================
+2026-06-19 10:47:28 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:47:28 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:47:28 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:47:28 | INFO     | ASR | ============================================================
+2026-06-19 10:47:28 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 10:47:28 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 10:59:28 | INFO     | ASR | ============================================================
+2026-06-19 10:59:28 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 10:59:28 | INFO     | ASR |   Level   : INFO
+2026-06-19 10:59:28 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 10:59:28 | INFO     | ASR | ============================================================
+2026-06-19 10:59:28 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 10:59:28 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 11:02:02 | INFO     | ASR | ============================================================
+2026-06-19 11:02:02 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 11:02:02 | INFO     | ASR |   Level   : INFO
+2026-06-19 11:02:02 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 11:02:02 | INFO     | ASR | ============================================================
+2026-06-19 11:02:03 | INFO     | ASR | ============================================================
+2026-06-19 11:02:03 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 11:02:03 | INFO     | ASR |   Level   : INFO
+2026-06-19 11:02:03 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 11:02:03 | INFO     | ASR | ============================================================
+2026-06-19 11:02:03 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 11:02:03 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 14:55:44 | INFO     | ASR | ============================================================
+2026-06-19 14:55:44 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 14:55:44 | INFO     | ASR |   Level   : INFO
+2026-06-19 14:55:44 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 14:55:44 | INFO     | ASR | ============================================================
+2026-06-19 14:55:45 | INFO     | ASR | ============================================================
+2026-06-19 14:55:45 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 14:55:45 | INFO     | ASR |   Level   : INFO
+2026-06-19 14:55:45 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 14:55:45 | INFO     | ASR | ============================================================
+2026-06-19 14:55:45 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 14:55:45 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 14:58:23 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=hindi-test-audio (1).wav | language=Hindi | size=310170B
+2026-06-19 14:59:34 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=hindi-test-audio (1).wav | language=Hindi | model=Sarvam | words=32 | time=70.3s
+2026-06-19 15:00:56 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=hindi-test-audio (1).wav | language=Hindi | status=ok | words=32 | time=81.9s
+2026-06-19 15:00:56 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=hindi-test-audio (1).wav | language=Hindi | total_words=32 | mismatches=0 | accuracy=100.0%
+2026-06-19 15:00:56 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=hindi-test-audio (1).wav | language=Hindi | total_time=152.7s
+2026-06-19 15:05:31 | INFO     | ASR.Transcribe | [SAVE] validator=hin-test | file=hindi-test-audio (1).wav | language=Hindi | edits=0 | mismatches=0 | accuracy=100.0%
+2026-06-19 15:07:10 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | size=468158B
+2026-06-19 15:08:20 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | model=Sarvam | words=22 | time=69.9s
+2026-06-19 15:08:23 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | status=ok | words=23 | time=2.6s
+2026-06-19 15:08:23 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | total_words=22 | mismatches=0 | accuracy=100.0%
+2026-06-19 15:08:23 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | total_time=72.7s
+2026-06-19 15:28:42 | INFO     | ASR | ============================================================
+2026-06-19 15:28:42 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 15:28:42 | INFO     | ASR |   Level   : INFO
+2026-06-19 15:28:42 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 15:28:42 | INFO     | ASR | ============================================================
+2026-06-19 15:28:42 | INFO     | ASR | ============================================================
+2026-06-19 15:28:42 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-19 15:28:42 | INFO     | ASR |   Level   : INFO
+2026-06-19 15:28:42 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-19 15:28:42 | INFO     | ASR | ============================================================
+2026-06-19 15:28:43 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-19 15:28:43 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-19 15:28:43 | INFO     | ASR | Column asr_history.ground_truth_text ensured
+2026-06-19 15:31:35 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | size=468158B
+2026-06-19 15:32:56 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | model=Sarvam | words=22 | time=80.7s
+2026-06-19 15:33:19 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | status=ok | words=23 | time=23.5s
+2026-06-19 15:33:20 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | total_words=22 | mismatches=0 | accuracy=100.0%
+2026-06-19 15:33:20 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=telugu-test-audio (1).wav | language=Telugu | total_time=104.3s
+2026-06-19 16:11:27 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=english-test-audio (1).wav | language=English | size=323564B
+2026-06-19 16:11:48 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=english-test-audio (1).wav | language=English | model=Whisper | words=28 | time=20.8s
+2026-06-19 16:11:52 | WARNING  | ASR.Transcribe | [GROUND TRUTH] IC chunk failed (lang=en): 'joint_post_net_en'
+2026-06-19 16:11:52 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=english-test-audio (1).wav | language=English | status=ok | words=0 | time=3.6s
+2026-06-19 16:11:52 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=english-test-audio (1).wav | language=English | total_words=28 | mismatches=0 | accuracy=100.0%
+2026-06-19 16:11:52 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=english-test-audio (1).wav | language=English | total_time=24.3s
+2026-06-22 15:15:36 | INFO     | ASR | ============================================================
+2026-06-22 15:15:36 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-22 15:15:36 | INFO     | ASR |   Level   : INFO
+2026-06-22 15:15:36 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-22 15:15:36 | INFO     | ASR | ============================================================
+2026-06-22 15:15:37 | INFO     | ASR | ============================================================
+2026-06-22 15:15:37 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-22 15:15:37 | INFO     | ASR |   Level   : INFO
+2026-06-22 15:15:37 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-22 15:15:37 | INFO     | ASR | ============================================================
+2026-06-22 15:15:37 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-22 15:15:37 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-22 15:21:07 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | size=160512B
+2026-06-22 15:21:23 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | model=Sarvam | words=38 | time=16.4s
+2026-06-22 15:22:34 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | status=ok | words=38 | time=70.5s
+2026-06-22 15:22:34 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_words=38 | mismatches=5 | accuracy=86.8%
+2026-06-22 15:22:34 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_time=87.5s
+2026-06-22 15:23:47 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | position=4 | original="है।" | corrected="है।"
+2026-06-22 15:30:59 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | position=24 | original="है।" | corrected="है 555।"
+2026-06-22 15:31:32 | INFO     | ASR.Transcribe | [SAVE] validator=hin-test-1 | file=test_hindi_sample.mp3 | language=Hindi | edits=2 | mismatches=5 | accuracy=86.8%
+2026-06-22 15:39:21 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | size=160512B
+2026-06-22 15:39:32 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | model=Sarvam | words=38 | time=11.0s
+2026-06-22 15:39:35 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | status=ok | words=38 | time=2.7s
+2026-06-22 15:39:35 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_words=38 | mismatches=5 | accuracy=86.8%
+2026-06-22 15:39:35 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_time=13.9s
+2026-06-22 15:44:23 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | position=4 | original="है।" | corrected="है u।"
+2026-06-23 10:27:33 | INFO     | ASR | ============================================================
+2026-06-23 10:27:33 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 10:27:33 | INFO     | ASR |   Level   : INFO
+2026-06-23 10:27:33 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 10:27:33 | INFO     | ASR | ============================================================
+2026-06-23 10:27:34 | INFO     | ASR | ============================================================
+2026-06-23 10:27:34 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 10:27:34 | INFO     | ASR |   Level   : INFO
+2026-06-23 10:27:34 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 10:27:34 | INFO     | ASR | ============================================================
+2026-06-23 10:27:34 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 10:27:34 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 10:44:34 | INFO     | ASR | ============================================================
+2026-06-23 10:44:34 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 10:44:34 | INFO     | ASR |   Level   : INFO
+2026-06-23 10:44:34 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 10:44:34 | INFO     | ASR | ============================================================
+2026-06-23 10:44:34 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 10:44:34 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 10:44:47 | INFO     | ASR | ============================================================
+2026-06-23 10:44:47 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 10:44:47 | INFO     | ASR |   Level   : INFO
+2026-06-23 10:44:47 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 10:44:47 | INFO     | ASR | ============================================================
+2026-06-23 10:44:47 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 10:44:47 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 10:44:58 | INFO     | ASR | ============================================================
+2026-06-23 10:44:58 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 10:44:58 | INFO     | ASR |   Level   : INFO
+2026-06-23 10:44:58 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 10:44:58 | INFO     | ASR | ============================================================
+2026-06-23 10:44:58 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 10:44:58 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 10:45:08 | INFO     | ASR | ============================================================
+2026-06-23 10:45:08 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 10:45:08 | INFO     | ASR |   Level   : INFO
+2026-06-23 10:45:08 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 10:45:08 | INFO     | ASR | ============================================================
+2026-06-23 10:45:08 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 10:45:08 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 11:45:54 | INFO     | ASR | ============================================================
+2026-06-23 11:45:54 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 11:45:54 | INFO     | ASR |   Level   : INFO
+2026-06-23 11:45:54 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 11:45:54 | INFO     | ASR | ============================================================
+2026-06-23 11:45:54 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 11:45:54 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 17:04:41 | INFO     | ASR | ============================================================
+2026-06-23 17:04:41 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 17:04:41 | INFO     | ASR |   Level   : INFO
+2026-06-23 17:04:41 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 17:04:41 | INFO     | ASR | ============================================================
+2026-06-23 17:04:42 | INFO     | ASR | ============================================================
+2026-06-23 17:04:42 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 17:04:42 | INFO     | ASR |   Level   : INFO
+2026-06-23 17:04:42 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 17:04:42 | INFO     | ASR | ============================================================
+2026-06-23 17:04:42 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 17:04:42 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 17:13:24 | INFO     | ASR | [USER LOGIN] user=etv.user.1@gmail.com (User 1) | id=4573e6dc-2c54-4a6e-a29c-1b6ee88338ca
+2026-06-23 17:14:00 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | size=160512B
+2026-06-23 17:14:19 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | model=Sarvam | words=38 | time=19.2s
+2026-06-23 17:16:19 | WARNING  | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | status=timeout
+2026-06-23 17:16:19 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | status=timeout | words=0 | time=120.1s
+2026-06-23 17:16:19 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_words=38 | mismatches=0 | accuracy=100.0%
+2026-06-23 17:16:19 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_time=139.2s
+2026-06-23 17:17:38 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | position=16 | original="की" | corrected="क"
+2026-06-23 17:18:44 | WARNING  | ASR.Transcribe | [GROUND TRUTH] IC chunk failed (lang=hi): [Errno 2] No such file or directory: './temp_unified_6461d31c601b4f049a043ed6830ebea4\\ic_chunks\\chunk_1.wav'
+2026-06-23 17:23:26 | INFO     | ASR | ============================================================
+2026-06-23 17:23:26 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-23 17:23:26 | INFO     | ASR |   Level   : INFO
+2026-06-23 17:23:26 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-23 17:23:26 | INFO     | ASR | ============================================================
+2026-06-23 17:23:26 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-23 17:23:26 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-23 17:43:25 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | size=160512B
+2026-06-23 17:43:36 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | model=Sarvam | words=38 | time=10.8s
+2026-06-23 17:44:08 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | status=ok | words=38 | time=32.2s
+2026-06-23 17:44:08 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_words=38 | mismatches=5 | accuracy=86.8%
+2026-06-23 17:44:08 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_time=43.4s
+2026-06-23 17:45:44 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | position=4 | original="है।" | corrected="ह।"
+2026-06-24 15:30:31 | INFO     | ASR | ============================================================
+2026-06-24 15:30:31 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-24 15:30:31 | INFO     | ASR |   Level   : INFO
+2026-06-24 15:30:31 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-24 15:30:31 | INFO     | ASR | ============================================================
+2026-06-24 15:30:32 | INFO     | ASR | ============================================================
+2026-06-24 15:30:32 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-24 15:30:32 | INFO     | ASR |   Level   : INFO
+2026-06-24 15:30:32 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-24 15:30:32 | INFO     | ASR | ============================================================
+2026-06-24 15:30:32 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-24 15:30:33 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-24 15:39:58 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | size=160512B
+2026-06-24 15:43:02 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | model=Sarvam | words=38 | time=184.4s
+2026-06-24 15:46:54 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | status=ok | words=38 | time=231.6s
+2026-06-24 15:46:54 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_words=38 | mismatches=5 | accuracy=86.8%
+2026-06-24 15:46:54 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=test_hindi_sample.mp3 | language=Hindi | total_time=416.3s
+2026-06-24 15:50:38 | INFO     | ASR.Transcribe | [SAVE] validator=iinn | file=test_hindi_sample.mp3 | language=Hindi | edits=0 | mismatches=5 | accuracy=86.8%
+2026-06-24 15:52:22 | INFO     | ASR | [USER LOGIN] user=go.teamchai@gmail.com (team chai) | id=c358945c-27f2-493b-b9da-c4e627cc10cf
+2026-06-25 12:34:02 | INFO     | ASR | ============================================================
+2026-06-25 12:34:02 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-25 12:34:02 | INFO     | ASR |   Level   : INFO
+2026-06-25 12:34:02 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-25 12:34:02 | INFO     | ASR | ============================================================
+2026-06-25 12:34:03 | INFO     | ASR | ============================================================
+2026-06-25 12:34:03 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-25 12:34:03 | INFO     | ASR |   Level   : INFO
+2026-06-25 12:34:03 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-25 12:34:03 | INFO     | ASR | ============================================================
+2026-06-25 12:34:03 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-25 12:34:03 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-25 12:39:49 | INFO     | ASR | [USER LOGIN] user=etv.user.1@gmail.com (User 1) | id=4573e6dc-2c54-4a6e-a29c-1b6ee88338ca
+2026-06-25 12:40:30 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | size=7340648B
+2026-06-25 12:40:38 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | model=Sarvam | words=285 | time=8.8s
+2026-06-25 12:41:20 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | status=ok | words=246 | time=41.6s
+2026-06-25 12:41:20 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | total_words=285 | mismatches=58 | accuracy=79.7%
+2026-06-25 12:41:20 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | total_time=50.5s
+2026-06-25 14:23:37 | INFO     | ASR.Transcribe | [SAVE] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | edits=0 | mismatches=58 | accuracy=79.7%
+2026-06-25 14:34:41 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | size=1053675B
+2026-06-25 14:34:55 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | model=Sarvam | words=130 | time=14.3s
+2026-06-25 14:35:11 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | status=ok | words=126 | time=15.4s
+2026-06-25 14:35:11 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | total_words=130 | mismatches=13 | accuracy=90.0%
+2026-06-25 14:35:11 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | total_time=29.9s
+2026-06-25 14:58:03 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | size=2280171B
+2026-06-25 14:58:20 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | model=Sarvam | words=272 | time=17.2s
+2026-06-25 14:58:46 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | status=ok | words=281 | time=26.2s
+2026-06-25 14:58:46 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | total_words=272 | mismatches=18 | accuracy=93.4%
+2026-06-25 14:58:46 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | total_time=43.4s
+2026-06-25 15:06:57 | INFO     | ASR.Transcribe | [SAVE] validator=tel | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | edits=0 | mismatches=18 | accuracy=93.4%
+2026-06-26 10:03:36 | INFO     | ASR | ============================================================
+2026-06-26 10:03:36 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 10:03:36 | INFO     | ASR |   Level   : INFO
+2026-06-26 10:03:36 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 10:03:36 | INFO     | ASR | ============================================================
+2026-06-26 10:03:37 | INFO     | ASR | ============================================================
+2026-06-26 10:03:37 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 10:03:37 | INFO     | ASR |   Level   : INFO
+2026-06-26 10:03:37 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 10:03:37 | INFO     | ASR | ============================================================
+2026-06-26 10:03:37 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-26 10:03:37 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-26 10:05:26 | INFO     | ASR | [USER LOGIN] user=etv.user.1@gmail.com (User 1) | id=4573e6dc-2c54-4a6e-a29c-1b6ee88338ca
+2026-06-26 10:05:44 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | size=1053675B
+2026-06-26 10:06:03 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | model=Sarvam | words=130 | time=19.4s
+2026-06-26 10:07:29 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | status=ok | words=126 | time=86.1s
+2026-06-26 10:07:29 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | total_words=130 | mismatches=13 | accuracy=90.0%
+2026-06-26 10:07:29 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | total_time=105.8s
+2026-06-26 10:13:50 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | position=1 | original="తో" | corrected="తోg"
+2026-06-26 10:14:03 | INFO     | ASR.Transcribe | [REVOKE] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | position=1 | revoked="తోg" | restored="తో"
+2026-06-26 10:14:44 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | position=36 | original="నటులు" | corrected="నటులు h"
+2026-06-26 10:14:50 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | position=37 | original="ఉంటారు." | corrected="ఉంటా l రు."
+2026-06-26 10:14:52 | INFO     | ASR.Transcribe | [REVOKE] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | position=37 | revoked="ఉంటా l రు." | restored="ఉంటారు."
+2026-06-26 10:14:53 | INFO     | ASR.Transcribe | [REVOKE] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | position=36 | revoked="నటులు h" | restored="నటులు"
+2026-06-26 10:19:15 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=4b4e6498-57cb-42a8-a205-7273094eeeb6.mp3 | language=Telugu | position=1 | original="తో" | corrected="తో"
+2026-06-26 10:19:41 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | size=2280171B
+2026-06-26 10:20:34 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | model=Sarvam | words=272 | time=53.0s
+2026-06-26 10:21:42 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | status=ok | words=281 | time=67.6s
+2026-06-26 10:21:42 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | total_words=272 | mismatches=18 | accuracy=93.4%
+2026-06-26 10:21:42 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=78944434-36ce-4af5-827e-4b767b067e56.mp3 | language=Telugu | total_time=120.7s
+2026-06-26 14:33:56 | INFO     | ASR | ============================================================
+2026-06-26 14:33:56 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 14:33:56 | INFO     | ASR |   Level   : INFO
+2026-06-26 14:33:56 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 14:33:56 | INFO     | ASR | ============================================================
+2026-06-26 14:33:57 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-26 14:33:57 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-26 14:34:20 | INFO     | ASR | ============================================================
+2026-06-26 14:34:20 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 14:34:20 | INFO     | ASR |   Level   : INFO
+2026-06-26 14:34:20 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 14:34:20 | INFO     | ASR | ============================================================
+2026-06-26 14:34:20 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-26 14:34:20 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-26 14:36:30 | INFO     | ASR | ============================================================
+2026-06-26 14:36:30 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 14:36:30 | INFO     | ASR |   Level   : INFO
+2026-06-26 14:36:30 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 14:36:30 | INFO     | ASR | ============================================================
+2026-06-26 14:36:30 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-26 14:36:30 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-26 14:37:24 | INFO     | ASR | ============================================================
+2026-06-26 14:37:24 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 14:37:24 | INFO     | ASR |   Level   : INFO
+2026-06-26 14:37:24 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 14:37:24 | INFO     | ASR | ============================================================
+2026-06-26 14:37:24 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-26 14:37:24 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-26 14:39:07 | INFO     | ASR | ============================================================
+2026-06-26 14:39:07 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 14:39:07 | INFO     | ASR |   Level   : INFO
+2026-06-26 14:39:07 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 14:39:07 | INFO     | ASR | ============================================================
+2026-06-26 14:39:08 | INFO     | ASR | ============================================================
+2026-06-26 14:39:08 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-26 14:39:08 | INFO     | ASR |   Level   : INFO
+2026-06-26 14:39:08 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-26 14:39:08 | INFO     | ASR | ============================================================
+2026-06-26 14:39:08 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-26 14:39:08 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-27 22:05:02 | INFO     | ASR | ============================================================
+2026-06-27 22:05:02 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-27 22:05:02 | INFO     | ASR |   Level   : INFO
+2026-06-27 22:05:02 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-27 22:05:02 | INFO     | ASR | ============================================================
+2026-06-27 22:05:03 | INFO     | ASR | ============================================================
+2026-06-27 22:05:03 | INFO     | ASR | ASR Validator API — logging initialised
+2026-06-27 22:05:03 | INFO     | ASR |   Level   : INFO
+2026-06-27 22:05:03 | INFO     | ASR |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\asr_validator.log
+2026-06-27 22:05:03 | INFO     | ASR | ============================================================
+2026-06-27 22:05:03 | INFO     | ASR | ETV database: PostgreSQL
+2026-06-27 22:05:03 | INFO     | ASR | Database tables ensured (create_all)
+2026-06-27 22:09:13 | INFO     | ASR | [USER LOGIN] user=etv.user.1@gmail.com (User 1) | id=4573e6dc-2c54-4a6e-a29c-1b6ee88338ca
+2026-06-27 22:10:34 | INFO     | ASR.Transcribe | [TRANSCRIBE START] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | size=7340648B
+2026-06-27 22:10:47 | INFO     | ASR.Transcribe | [ASR OUTPUT] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | model=Sarvam | words=285 | time=12.4s
+2026-06-27 22:15:38 | INFO     | ASR.Transcribe | [GROUND TRUTH] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | status=ok | words=246 | time=290.9s
+2026-06-27 22:15:38 | INFO     | ASR.Transcribe | [COMPARISON] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | total_words=285 | mismatches=58 | accuracy=79.7%
+2026-06-27 22:15:38 | INFO     | ASR.Transcribe | [TRANSCRIBE END] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | total_time=303.8s
+2026-06-27 22:19:59 | INFO     | ASR.Transcribe | [WORD EDIT] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | position=103 | original="వెళ్లి" | corrected="వెlళ్లి"
+2026-06-27 22:20:29 | INFO     | ASR.Transcribe | [REVOKE] validator=anonymous | file=f0c6cbcd-a7eb-4dd1-bbb4-f401c5bf6c57.wav | language=Telugu | position=103 | revoked="వెlళ్లి" | restored="వెళ్లి"

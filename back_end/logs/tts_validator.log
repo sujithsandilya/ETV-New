@@ -1,0 +1,50 @@
+2026-06-26 14:33:56 | INFO     | TTS | ============================================================
+2026-06-26 14:33:56 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-26 14:33:56 | INFO     | TTS |   Level   : INFO
+2026-06-26 14:33:56 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-26 14:33:56 | INFO     | TTS | ============================================================
+2026-06-26 14:34:20 | INFO     | TTS | ============================================================
+2026-06-26 14:34:20 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-26 14:34:20 | INFO     | TTS |   Level   : INFO
+2026-06-26 14:34:20 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-26 14:34:20 | INFO     | TTS | ============================================================
+2026-06-26 14:36:30 | INFO     | TTS | ============================================================
+2026-06-26 14:36:30 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-26 14:36:30 | INFO     | TTS |   Level   : INFO
+2026-06-26 14:36:30 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-26 14:36:30 | INFO     | TTS | ============================================================
+2026-06-26 14:37:24 | INFO     | TTS | ============================================================
+2026-06-26 14:37:24 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-26 14:37:24 | INFO     | TTS |   Level   : INFO
+2026-06-26 14:37:24 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-26 14:37:24 | INFO     | TTS | ============================================================
+2026-06-26 14:39:07 | INFO     | TTS | ============================================================
+2026-06-26 14:39:07 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-26 14:39:07 | INFO     | TTS |   Level   : INFO
+2026-06-26 14:39:07 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-26 14:39:07 | INFO     | TTS | ============================================================
+2026-06-26 14:39:08 | INFO     | TTS | ============================================================
+2026-06-26 14:39:08 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-26 14:39:08 | INFO     | TTS |   Level   : INFO
+2026-06-26 14:39:08 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-26 14:39:08 | INFO     | TTS | ============================================================
+2026-06-26 14:42:21 | INFO     | TTS | [GENERATE START] from=127.0.0.1 | uid=06f0ff1f | language=English | gender=Male | speaker=B | format=wav
+2026-06-26 14:42:21 | INFO     | TTS | Normalizing text...
+2026-06-26 14:42:21 | INFO     | TTS | Splitting text...
+2026-06-26 14:42:21 | INFO     | TTS | Generating chunk 1/69
+2026-06-26 14:42:34 | ERROR    | TTS | ERROR: [Errno 11001] getaddrinfo failed
+2026-06-26 14:43:10 | INFO     | TTS | [GENERATE START] from=127.0.0.1 | uid=0eac1088 | language=English | gender=Male | speaker=B | format=wav
+2026-06-26 14:43:10 | INFO     | TTS | Normalizing text...
+2026-06-26 14:43:10 | INFO     | TTS | Splitting text...
+2026-06-26 14:43:10 | INFO     | TTS | Generating chunk 1/69
+2026-06-26 14:43:21 | ERROR    | TTS | ERROR: [Errno 11001] getaddrinfo failed
+2026-06-27 22:05:02 | INFO     | TTS | ============================================================
+2026-06-27 22:05:02 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-27 22:05:02 | INFO     | TTS |   Level   : INFO
+2026-06-27 22:05:02 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-27 22:05:02 | INFO     | TTS | ============================================================
+2026-06-27 22:05:03 | INFO     | TTS | ============================================================
+2026-06-27 22:05:03 | INFO     | TTS | TTS Validator API — logging initialised
+2026-06-27 22:05:03 | INFO     | TTS |   Level   : INFO
+2026-06-27 22:05:03 | INFO     | TTS |   Log file: C:\Users\sujit\Downloads\back_end_with_indicconformer\back_end\logs\tts_validator.log
+2026-06-27 22:05:03 | INFO     | TTS | ============================================================

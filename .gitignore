@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env.local
+back_end/data/
+back_end/__pycache__/
+back_end/**/__pycache__/
+*.pyc
+back_end/.venv/
+back_end/venv/
+back_end/temp_english_*/
+back_end/temp_hindi_*/
+back_end/temp_telugu_*/
+*.sql
+*.env
+*.env.local.example
+
+

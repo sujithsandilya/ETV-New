@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-etv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-etv}
+      POSTGRES_DB: ${POSTGRES_DB:-ETV}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-etv} -d ${POSTGRES_DB:-ETV}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./back_end
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - back_end/.env
+    environment:
+      # Override local Postgres URL from back_end/.env — in Docker the host is the db service.
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-etv}:${POSTGRES_PASSWORD:-etv}@db:5432/${POSTGRES_DB:-ETV}
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-change-me-etv-jwt-secret}
+      AUTH_TOKEN_HOURS: ${AUTH_TOKEN_HOURS:-24}
+      HF_HUB_DISABLE_SYMLINKS: "1"
+      HF_HUB_DISABLE_SYMLINKS_WARNING: "1"
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - huggingface_cache:/home/appuser/.cache/huggingface
+    networks:
+      - internal
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8037:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_AUTH_KEY: ${VITE_API_AUTH_KEY:-X4q9n86kgymx}
+        VITE_ASR_API_BASE_URL: /asr
+        VITE_TTS_API_BASE_URL: /tts
+    restart: unless-stopped
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:8036:8080"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  huggingface_cache:
+
+networks:
+  internal:
+    driver: bridge
